@@ -1,0 +1,460 @@
+/* Fonts are self-hosted so the page loads the same inside and outside mainland China. */
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("fonts/source-serif-4.woff2") format("woff2");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("fonts/source-serif-4-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+    src: url("fonts/source-sans-3.woff2") format("woff2");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light;
+
+    --paper: #fdfcfa;
+    --ink: #23211e;
+    --muted: #625c54;
+    --faint: #a39c91;
+    --line: #e6e1d8;
+    --accent: #1d5a49;
+    --accent-line: rgb(29 90 73 / 32%);
+    --accent-wash: #e3ede8;
+
+    --serif: "Source Serif 4", "Songti SC", "Noto Serif SC", Georgia, serif;
+    --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+
+    --date-col: 8.5rem;
+    --date-gap: 1.75rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.62 var(--serif);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background: var(--accent-wash);
+    color: var(--ink);
+}
+
+h1, h2, h3, p, ul, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration: underline; }
+
+/* Links in text are underlined at rest, not marked by colour alone. */
+.prose a,
+.news a,
+.cv-points a,
+.cv-title a,
+footer a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+}
+
+.prose a:hover,
+.news a:hover,
+.cv-points a:hover,
+.cv-title a:hover,
+footer a:hover { text-decoration-color: currentColor; }
+
+footer a { text-underline-offset: 0.34em; }
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.page {
+    max-width: 48.5rem;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 9vw, 5.5rem) 1.25rem 3rem;
+}
+
+/* ---------- Masthead ---------- */
+
+.masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+    align-items: end;
+    gap: 1.75rem;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 7vw, 3.1rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    font-variation-settings: "opsz" 60;
+    text-wrap: balance;
+}
+
+.role {
+    margin-top: 0.85rem;
+    text-wrap: balance;
+    color: var(--muted);
+    font: 400 1rem/1.5 var(--sans);
+}
+
+.role .topic {
+    display: block;
+    color: var(--ink);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+    margin-top: 1.1rem;
+    font: 500 1rem/1.5 var(--sans);
+}
+
+.links a { padding-block: 0.3rem; }
+
+.links .sep {
+    color: var(--faint);
+    padding-block: 0.3rem;
+    user-select: none;
+}
+
+.portrait {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--accent-wash);
+}
+
+.portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* The source draws its circle a few pixels inside the square; scale past that edge. */
+    transform: scale(1.04);
+}
+
+.bio {
+    margin-top: 2.25rem;
+}
+
+.bio p { text-wrap: pretty; }
+.bio p + p { margin-top: 0.9rem; }
+
+/* ---------- Sections ---------- */
+
+section {
+    margin-top: 3.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+h2 {
+    margin-bottom: 1.15rem;
+    font-size: 1.45rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+}
+
+time {
+    color: var(--muted);
+    font: 400 0.875rem/1.6 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Dated lists: the date sits beside the entry, and on wide screens it hangs
+   into the left margin so the reading column stays clean. */
+.dated {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.dated > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.1rem;
+}
+
+.dated time { white-space: nowrap; }
+
+.dated > li > time,
+.dated > li > .when {
+    color: var(--muted);
+    font: 400 0.875rem/1.65 var(--sans);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 36rem) {
+    .dated > li {
+        grid-template-columns: var(--date-col) minmax(0, 1fr);
+        column-gap: var(--date-gap);
+        align-items: baseline;
+    }
+
+    .dated > li > time,
+    .dated > li > .when { padding-top: 0.1rem; }
+}
+
+@media (min-width: 70rem) {
+    .dated > li {
+        margin-left: calc(-1 * (var(--date-col) + var(--date-gap)));
+    }
+
+    .dated > li > time,
+    .dated > li > .when { text-align: right; }
+}
+
+.news > li p { text-wrap: pretty; }
+
+.authors strong { white-space: nowrap; }
+
+/* Education and internships */
+.cv-title {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.cv-title strong { font-weight: 600; }
+.cv-title a { color: var(--ink); }
+.cv-title a:hover { color: var(--accent); }
+
+.cv-points {
+    margin-top: 0.45rem;
+    padding-left: 1.1em;
+    list-style: disc;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+.cv-points li { text-wrap: pretty; }
+.cv-points li + li { margin-top: 0.35rem; }
+.cv-points li::marker { color: var(--faint); }
+.cv-points strong { font-weight: 600; }
+
+.cv-points .k {
+    color: var(--muted);
+    font: 400 0.875rem/1.6 var(--sans);
+}
+
+.dated.cv { gap: 1.75rem; }
+
+/* ---------- Publications ---------- */
+
+.papers {
+    display: grid;
+    gap: 1.9rem;
+}
+
+.paper { scroll-margin-top: 1.5rem; }
+
+/* Figure and summary sit side by side, centred on each other; the abstract
+   opens below them, so the figure never jumps when it does. */
+.paper-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+}
+
+@media (min-width: 40rem) {
+    .paper {
+        --fig: 16rem;
+        --fig-gap: 1.75rem;
+    }
+
+    .paper-heading {
+        grid-template-columns: var(--fig) minmax(0, 1fr);
+        column-gap: var(--fig-gap);
+        align-items: center;
+    }
+}
+
+/* The open abstract lines up under the summary once that column is wide enough. */
+@media (min-width: 56rem) {
+    .abstract-body { margin-left: calc(var(--fig) + var(--fig-gap)); }
+}
+
+.paper-figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.paper-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+}
+
+@media (min-width: 40rem) {
+    .paper-figure img {
+        width: auto;
+        max-width: 100%;
+        max-height: 9.5rem;
+    }
+}
+
+.paper-text { min-width: 0; }
+
+.paper h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.paper h3 a { color: var(--ink); }
+.paper h3 a:hover { color: var(--accent); }
+
+.authors {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font: 400 0.9375rem/1.55 var(--sans);
+}
+
+.authors strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.venue {
+    margin-top: 0.15rem;
+    color: var(--muted);
+    font: italic 400 1rem/1.5 var(--serif);
+}
+
+.paper-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.55rem;
+    margin-top: 0.3rem;
+    font: 500 0.95rem/1.5 var(--sans);
+}
+
+.paper-links a { padding-block: 0.3rem; }
+.paper-links .sep { color: var(--faint); user-select: none; }
+
+/* The abstract toggle needs script; without it the abstracts simply stay open. */
+.abs-toggle,
+.abs-sep { display: none; }
+
+.js .abs-sep { display: inline; }
+
+.js .abs-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    cursor: pointer;
+}
+
+.abs-toggle::after {
+    content: "";
+    display: inline-block;
+    width: 0.38em;
+    height: 0.38em;
+    margin-left: 0.4em;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.abs-toggle[aria-expanded="true"]::after { transform: translateY(0.05em) rotate(225deg); }
+.abs-toggle:hover { text-decoration: underline; text-underline-offset: 0.22em; }
+
+.abstract-body {
+    margin-top: 0.9rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-wrap: pretty;
+}
+
+.abstract-body p + p { margin-top: 0.6rem; }
+
+.abstract-body .lead {
+    color: var(--ink);
+    font-size: 1.0625rem;
+}
+
+.js .abstract-body { display: none; }
+
+/* One authored moment: the abstract settles in with a soft ease-out. */
+.js .abstract-body.open {
+    display: block;
+    animation: abstract-in 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes abstract-in {
+    from { opacity: 0; transform: translateY(-0.35rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font: 400 0.9rem/1.6 var(--sans);
+}
+
+@media (max-width: 30rem) {
+    .masthead {
+        grid-template-columns: minmax(0, 1fr) 5.5rem;
+        gap: 1.1rem;
+    }
+}
+
+@media print {
+    .page { padding-top: 0; }
+}

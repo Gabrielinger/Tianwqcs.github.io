@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found · Wenqing Tian</title>
+    <meta name="robots" content="noindex">
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #fdfcfa;
+            --ink: #23211e;
+            --muted: #625c54;
+            --accent: #1d5a49;
+            --accent-line: rgb(29 90 73 / 32%);
+        }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 400 1.0625rem/1.65 Georgia, "Songti SC", serif;
+        }
+        main {
+            max-width: 40rem;
+            margin: 0 auto;
+            padding: clamp(3rem, 14vh, 8rem) 1.25rem 3rem;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 600;
+            line-height: 1.15;
+        }
+        p { margin: 1rem 0 0; color: var(--muted); }
+        a {
+            color: var(--accent);
+            text-decoration: underline;
+            text-decoration-color: var(--accent-line);
+            text-underline-offset: 0.22em;
+        }
+        a:hover { text-decoration-color: currentColor; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>This page has moved or no longer exists.</h1>
+    <p>The site was rebuilt in November 2026, so older links may point to pages that are gone.</p>
+    <p><a id="home" href="/">Go to Wenqing Tian’s homepage</a></p>
+</main>
+<script>
+    // GitHub Pages serves this file at any missing path. If the site is a project page
+    // (https://<user>.github.io/<repo>/), point the link at the repo root, not the domain root.
+    (function () {
+        var first = location.pathname.split('/')[1] || '';
+        if (location.hostname.endsWith('github.io') && /\.github\.io$/.test(first)) {
+            document.getElementById('home').href = '/' + first + '/';
+        }
+    })();
+</script>
+</body>
+</html>
